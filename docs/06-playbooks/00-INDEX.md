@@ -17,6 +17,7 @@ Consulta un playbook cuando vayas a ejecutar una de las siguientes acciones:
 | **Crear un componente estático** | [`add-component.md`](add-component.md) | Componentes `.astro` en `src/components/`, tokens de CSS semánticos y accesibilidad WCAG AA. |
 | **Crear una isla interactiva** | [`add-island.md`](add-island.md) | Cuándo justificar Vue 3, directivas de hidratación (`client:visible`), props tipadas y rendimiento. |
 | **Agregar una nueva página o ruta** | [`add-page.md`](add-page.md) | Creación de rutas en `src/pages/`, layouts base, metadatos SEO y navegación. |
+| **Crear una variante del CV para un puesto** | [`create-cv-variant.md`](create-cv-variant.md) | Variantes derivadas del CV canónico: qué puede cambiar, dónde se guardan y cómo se verifican contra el perfil maestro. |
 
 ---
 

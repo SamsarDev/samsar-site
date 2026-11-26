@@ -60,6 +60,7 @@ Antes de implementar, lee el documento que corresponde. Si dos documentos se con
 | Convenciones de código y flujo de trabajo | Proceso | `docs/04-process/` |
 | Qué hacer ahora | Tareas | `docs/05-tasks/` |
 | Cómo hacer una acción repetitiva | Playbooks | `docs/06-playbooks/` |
+| Perfil profesional (cargos, fechas, cifras) y variantes de CV | Perfil maestro (privado) | `cv/perfil-maestro.md`, ignorado por git; ver `docs/06-playbooks/create-cv-variant.md` |
 | Por qué se decidió algo | ADRs | `docs/07-decisions/` |
 
 **Valores de color, tipografía y espaciado:** la fuente de verdad de implementación es `src/styles/theme.css`. Nunca copies un valor hexadecimal en un componente; usa el token.
@@ -207,6 +208,7 @@ El detalle está en `DESIGN.md`. Lo mínimo que debes respetar siempre:
 - Modificar `src/styles/theme.css` sin que la tarea lo indique y sin respetar `DESIGN.md`.
 - Usar `localStorage` fuera de las islas que lo necesitan (por ejemplo, el toggle de tema).
 - Subir secretos, claves o archivos `.env`.
+- Publicar contenido de `cv/` (teléfono, CV privados o variantes) ni inventar experiencia, cargos, fechas, cifras o certificaciones al crear una variante de CV.
 - Desactivar reglas del linter o de TypeScript para "hacer pasar" el código.
 - Usar `--force`, borrar ramas o reescribir historial sin que te lo pidan.
 - Inventar rutas, APIs o archivos que no existen: verifica antes de referenciar.
@@ -251,10 +253,22 @@ Lista completa en `docs/04-process/03-definition-of-done.md`.
 
 ---
 
-## 13. Skills
+## 13. Perfil y variantes de CV
+
+El perfil profesional tiene una **fuente única de verdad privada**: `cv/perfil-maestro.md` (la carpeta `cv/` está ignorada por git). El sitio, el CV público, LinkedIn y el README de GitHub se derivan de ahí.
+
+- **Una variante** es un CV con otro énfasis para un puesto concreto. Se crea **a partir del CV canónico**, en `cv/variantes/`, y se registra en la sección «Variantes» del maestro. Procedimiento: [`docs/06-playbooks/create-cv-variant.md`](docs/06-playbooks/create-cv-variant.md).
+- **Puede cambiar:** orden, énfasis y secciones nuevas que detallen experiencia real. **Nunca cambia:** cargos, fechas, cifras ni empresas.
+- **No inventes experiencia.** Si el usuario pide detallar algo que no está en el maestro (marcos, herramientas, logros), pregúntale el nivel real y regístralo primero en el maestro.
+- **Si un hecho cambia**, corrígelo primero en el maestro y luego en el canónico, `src/data/` y las variantes.
+- **Solo `public/cv-samuel-sarmientos.pdf` es público** y sale del canónico. Nunca publiques variantes ni el teléfono.
+
+---
+
+## 14. Skills
 
 Las skills recomendadas y cómo instalarlas para cada agente están en `SKILL.md`. Las skills propias del proyecto están planificadas en `.agents/skills/` (aún no implementadas).
 
 ---
 
-*Última revisión: Octubre 2026. Si modificas este archivo, avisa al equipo: afecta a todos los agentes.*
+*Última revisión: Noviembre 2026. Si modificas este archivo, avisa al equipo: afecta a todos los agentes.*
