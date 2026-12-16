@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { profileData } from '../../data/profile';
+---
+
+<BaseLayout title="Privacidad de Ajil | Samsar" description="Qué datos de Google Drive usa Ajil y para qué.">
+  <div class="mx-auto max-w-2xl px-4 sm:px-6 py-16 sm:py-24 space-y-6 font-sans text-[var(--text-secondary)] leading-relaxed">
+    <h1 class="font-display text-4xl font-bold text-[var(--text-primary)] tracking-tight">
+      Política de privacidad de Ajil
+    </h1>
+    <p>Ajil es de uso personal y su único usuario es su autor.</p>
+
+    <h2 class="font-display text-xl font-bold text-[var(--text-primary)]">Acceso a Google Drive</h2>
+    <p>
+      Solo solicita el permiso <code>drive.file</code>: puede crear, leer y modificar los archivos de respaldo que ella
+      misma genera, y ningún otro archivo de la cuenta. Los respaldos se cifran antes de subirse.
+    </p>
+
+    <h2 class="font-display text-xl font-bold text-[var(--text-primary)]">Uso de los datos</h2>
+    <p>No se recopilan, venden ni comparten datos con terceros. No hay publicidad ni analítica en la aplicación.</p>
+
+    <h2 class="font-display text-xl font-bold text-[var(--text-primary)]">Revocar el acceso</h2>
+    <p>
+      El acceso se puede retirar en cualquier momento desde
+      <a class="text-[var(--accent-primary)] underline" href="https://myaccount.google.com/permissions">
+        la cuenta de Google
+      </a>
+      , y los archivos se pueden borrar desde Google Drive.
+    </p>
+
+    <h2 class="font-display text-xl font-bold text-[var(--text-primary)]">Contacto</h2>
+    <p>
+      <a class="text-[var(--accent-primary)] underline" href={`mailto:${profileData.email}`}>
+        {profileData.email}
+      </a>
+    </p>
+  </div>
+</BaseLayout>

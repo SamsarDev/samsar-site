@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+// Public home page required by Google's OAuth consent screen for the Ajil backup client.
+---
+
+<BaseLayout title="Ajil | Samsar" description="Aplicación personal de presupuesto, de un solo usuario.">
+  <div class="mx-auto max-w-2xl px-4 sm:px-6 py-16 sm:py-24 space-y-6 font-sans text-[var(--text-secondary)] leading-relaxed">
+    <h1 class="font-display text-4xl font-bold text-[var(--text-primary)] tracking-tight">Ajil</h1>
+    <p>Aplicación personal de presupuesto, de un solo usuario. No ofrece registro ni servicio al público.</p>
+    <p>
+      Usa Google Drive únicamente para guardar copias de respaldo cifradas de sus propios datos, mediante la herramienta
+      rclone.
+    </p>
+    <p>
+      <a class="text-[var(--accent-primary)] underline" href="/ajil/privacidad">
+        Política de privacidad
+      </a>
+    </p>
+  </div>
+</BaseLayout>
