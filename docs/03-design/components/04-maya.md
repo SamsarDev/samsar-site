@@ -73,5 +73,5 @@ Estos dos componentes **sí existen y están en uso**. Son sustitutos con licenc
 
 - **Propósito:** Silueta estilizada de ave en un `viewBox` de 200×200, pensada como sustituto del quetzal de identidad.
 - **Props:** `class` (opcional).
-- **Uso:** Decoración superior derecha del *hero* de la portada (`Hero.astro`).
+- **Uso:** Sin uso en páginas desde diciembre de 2026: el *hero* de la portada lo sustituyó por el bloque de acento con greca. Se conserva como placeholder para forks y para el banner del perfil de GitHub, que reproduce su forma.
 - **Estado:** Implementado — `src/components/maya/placeholders/QuetzalSilhouette.astro`. Opacidad 10 % y `aria-hidden="true"`.
