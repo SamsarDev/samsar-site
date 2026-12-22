@@ -15,9 +15,21 @@ export interface SkillCategory {
   skills: string[];
 }
 
+/** A quantified result taken verbatim from the CV. `countTo` enables the count-up animation. */
+export interface ImpactFigure {
+  value: string;
+  unit: string;
+  label: string;
+  source: string;
+  countTo?: number;
+}
+
 export interface ProfileData {
   name: string;
   tagline: string;
+  /** Short lines cycled by the hero typing effect. */
+  headlineRoles: string[];
+  impactFigures: ImpactFigure[];
   location: string;
   email: string;
   linkedin: string;
@@ -32,6 +44,26 @@ export interface ProfileData {
 export const profileData: ProfileData = {
   name: 'Samuel Sarmientos',
   tagline: 'Technical Lead & Software Architect | IA agéntica (MCP, RAG) · .NET · TypeScript · Azure · DevSecOps',
+  headlineRoles: [
+    'Technical Lead & Software Architect',
+    "Jefe de Tecnología @ Talkin'Heads",
+    'IA agéntica: LangGraph · MCP · RAG',
+    '.NET · TypeScript · Azure · DevSecOps',
+  ],
+  // Every figure must exist in the CV (see experience.ts); never round up or invent.
+  impactFigures: [
+    {
+      value: '≈10',
+      unit: 'años',
+      label: 'en banca, retail, logística y edtech',
+      source: 'Perfil profesional',
+      countTo: 10,
+    },
+    { value: '−75', unit: '%', label: 'latencia transaccional (20s → 5s)', source: 'Banco Promerica', countTo: 75 },
+    { value: '50,000', unit: '+', label: 'usuarios activos en experiencias 3D', source: 'Progrentis', countTo: 50000 },
+    { value: '85', unit: '%', label: 'reportería manual automatizada', source: 'BAC Credomatic', countTo: 85 },
+    { value: '8h→1h', unit: '', label: 'tiempo de alta en onboarding', source: 'Saúl E. Méndez' },
+  ],
   location: 'Guatemala City, Guatemala',
   email: 'contact@samsar.fyi',
   linkedin: 'https://linkedin.com/in/samsar-dev',
