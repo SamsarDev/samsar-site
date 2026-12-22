@@ -27,7 +27,8 @@ El sitio debe cumplir con los siguientes umbrales medidos en condiciones de red 
 > | `MobileMenu` | 1.4 KB |
 > | `ThemeToggle` | 1.0 KB |
 > | **Total inicial** (páginas sin la línea temporal) | **31.4 KB** |
-> | `ExperienceTimeline` (solo en `/experiencia`) | 1.9 KB |
+> | `ExperienceTimeline` (solo en `/experiencia`) | 3.4 KB |
+> | Script del `Hero` (solo en `/`, inline en el HTML) | 1.3 KB |
 >
 > El runtime de Vue queda **fuera** del presupuesto porque no depende de cuántas islas añadas: es el mismo con una que con cuatro. Incluirlo haría que cualquier isla nueva excediera la métrica, así que dejaría de ser accionable. La versión anterior de este presupuesto decía `< 15 KB` contando el framework, un techo inalcanzable con islas Vue —solo el runtime pesa 26.4 KB gzip—; se corrigió al medirlo.
 

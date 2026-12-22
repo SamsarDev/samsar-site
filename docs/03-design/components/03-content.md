@@ -97,11 +97,22 @@ Las fichas **1 a 10** son los componentes de contenido; las **11 a 14**, la secc
 
 ## 11. `<Hero />` (`Hero.astro`)
 
-- **Propósito:** Encabezado de la portada: quién es el autor y qué va a encontrar quien llega.
-- **Props:** ninguna. El texto vive en el componente porque es la única pantalla que lo usa.
-- **Elementos:** silueta de quetzal decorativa (`QuetzalSilhouette`, fuera del flujo del texto), etiqueta *"Cuaderno de campo & ingeniería"*, `<h1>` *"Samsar: código, cultura y curiosidad"* con el punto en Jade, párrafo introductorio y dos `Button` de tamaño `lg`: *"Explorar blog"* (primario, `/blog`) y *"Ver proyectos"* (secundario, `/proyectos`).
-- **Estados:** entrada con `fadeIn` de 400 ms, el máximo que permite [`DESIGN.md`](../../../DESIGN.md). No tiene interacción propia; los botones traen la suya.
-- **Estilos:** contenedor `max-w-4xl` y bloque de texto `max-w-2xl`; el `<h1>` va de `text-4xl` a `text-6xl` según el ancho.
+- **Propósito:** Encabezado de la portada: quién es el autor, qué hace hoy y qué resultados respaldan su CV. Comparte banner, cifras y paleta con el perfil de GitHub para que ambos se lean como una sola marca.
+- **Props:** ninguna. Lee `profileData` (`tagline`, `headlineRoles`, `impactFigures`) y el rol actual de `experienceData` (el que tiene *"Presente"* en `period`).
+- **Elementos:**
+  - Etiqueta con el cargo y la ciudad.
+  - `<h1>` con el wordmark *"Samsar."* y debajo *"**Sam**uel **Sar**mientos"*, resaltando las sílabas que forman el acrónimo. El texto accesible es *"Samsar: Samuel Sarmientos"* (`sr-only`); la parte visual lleva `aria-hidden`.
+  - Lema *"Código, cultura y curiosidad"* y una línea de terminal que teclea en bucle los `headlineRoles` (la lista completa también va en `sr-only`).
+  - Tres `Button` `lg`: *"Ver trayectoria"* (primario, `/experiencia`), *"Explorar blog"* (`/blog`) y *"Descargar CV"* (PDF).
+  - Retrato en blanco y negro sobre un bloque de acento con greca, y una etiqueta *"Hoy"* con el rol actual.
+  - Franja de cinco cifras del CV con su fuente, chips del stack y el enlace *"Fuente: CV · roles y cifras verificables"* a `/experiencia`.
+- **Estados:**
+  - Entrada: el nombre aparece, *Sam* y *Sar* se resaltan, suben y se unen en *"Samsar"*, y cae el punto. Cada paso dura ≤ 400 ms y solo usa `transform`/`opacity` (Web Animations API).
+  - Hover del retrato: pasa a color con un fundido de `opacity` entre dos capas.
+  - Las cifras cuentan hacia arriba una vez al entrar en pantalla.
+  - Con `prefers-reduced-motion` no corre nada: se ve el estado final y el primer rol, sin cursor. Sin JS ocurre lo mismo.
+- **Estilos:** rejilla de dos columnas (una en < 860 px, con la foto arriba) dentro de `max-w-6xl`; resplandor radial del acento detrás. Colores solo con tokens: acento en oscuro, `--color-sun` / `--text-warning` en claro.
+- **Script:** `<script>` de Astro (no es isla: no hay estado reactivo, solo efectos). Un `<script is:inline>` oculta el wordmark antes del primer pintado únicamente si la animación va a correr, con un temporizador de seguridad de 4 s.
 - **Estado:** Implementado — `src/components/landing/Hero.astro`
 
 > Es el único `<h1>` de la portada: los demás bloques de la página usan `<h2>` para no saltar niveles de encabezado.
@@ -142,14 +153,25 @@ Las fichas **1 a 10** son los componentes de contenido; las **11 a 14**, la secc
 
 ## 15. `<ExperienceTimeline />` (`ExperienceTimeline.vue`)
 
-- **Propósito:** Trayectoria profesional filtrable en `/experiencia`. Es una **isla Vue** porque el filtrado es estado de cliente real, no maquetación; sustituye al retirado `TimelineItem` (ficha 5).
-- **Props:** `experiences: ExperienceItem[]`, con los datos de `src/data/experience.ts`.
+- **Propósito:** Trayectoria profesional en `/experiencia` como **mapa de metro**: cada línea es un área y cada estación un rol. Es una **isla Vue** porque filtros y filas abiertas son estado de cliente real; sustituye al retirado `TimelineItem` (ficha 5).
+- **Props:** `experiences: ExperienceItem[]`, con los datos de `src/data/experience.ts` (orden más reciente primero; la isla los invierte para leer de izquierda a derecha).
 - **Elementos:**
-  - Barra de filtros con seis botones —*Todos*, *IA & Agentes*, *Backend*, *Cloud & DevOps*, *Frontend* y *Liderazgo & Mentoría*—, cada uno con su recuento. El grupo lleva `role="group"` y `aria-label`, y cada botón su `aria-pressed`.
-  - Contador *"Mostrando X de Y experiencias"* y, cuando hay filtro activo, su nombre.
-  - Línea de tiempo vertical con un `<article>` por hito: periodo, ubicación, cargo (`<h3>`), empresa, insignias de área, lista de logros y chips del stack al pie.
-- **Estados:** filtro activo (botón en Jade con `--text-on-accent`), filtro inactivo (transparente, con hover sobre `--bg-subtle`), y hover del hito (el nodo escala a 125 % y el borde se tiñe de Jade). Las transiciones duran 150-200 ms y solo animan `transform`, color y sombra.
-- **Estilos:** nodos circulares de 0.875rem (14 px) con anillo `--bg-base`, tarjetas sobre `--bg-surface` con borde `--border-base`.
+  - Leyenda de líneas que sirve de filtro: *IA & Agentes*, *Backend*, *Frontend*, *Cloud & DevOps* y *Liderazgo & Mentoría*, cada una con su recuento. Se pueden apagar varias, pero siempre queda una encendida. `role="group"` + `aria-pressed`.
+  - Mapa SVG: líneas horizontales por área, estaciones con la empresa en dos líneas y el año de inicio. Un rol con varias áreas se dibuja como intercambiador (cápsula que une sus líneas). El rol actual lleva un pulso.
+  - Contador *"Mostrando X de Y experiencias"* y botón *"Contraer todo"*.
+  - Lista cronológica de filas desplegables (`<h3>` con `<button aria-expanded>` + `role="region"`): periodo, ubicación, insignias de área, logros (el texto antes de *":"* va en negrita) y stack.
+- **Interacción:** clic, Enter o Espacio en una estación abre su fila, hace scroll hasta ella y le pasa el foco. Las flechas ←/→ mueven el foco entre estaciones. El rol actual arranca abierto, también en el HTML de servidor.
+- **Estados:** líneas que se dibujan al cargar (1.4 s, `stroke-dashoffset`) y estaciones con fundido escalonado; áreas filtradas al 12 % de opacidad; estación seleccionada con anillo `--border-focus` y cápsula en acento; contenido del panel con entrada de 300 ms. Todo se anula con `prefers-reduced-motion`.
+- **Colores de línea:** propiedades locales `--line-<área>` que apuntan a tokens existentes, sin crear tokens nuevos.
+
+  | Área | Oscuro | Claro |
+  |---|---|---|
+  | IA & Agentes | `--color-hummingbird` | `--color-link` |
+  | Backend | `--color-jade` | `--color-sun-text` |
+  | Frontend | `--color-sun` | `--color-blood` |
+  | Cloud & DevOps | `--color-text-muted` | `--color-text-muted` |
+  | Liderazgo & Mentoría | `--color-text` | `--color-sun` (2.1:1, decorativo: cada estación lleva texto) |
+- **Estilos:** el mapa vive en una tarjeta `--bg-surface` con desplazamiento horizontal bajo 760 px de ancho; las filas usan `--bg-subtle` al pasar el cursor o al estar abiertas.
 - **Estado:** Implementado — `src/components/islands/ExperienceTimeline.vue`
 
 > Vive en esta ficha y no en [`02-layout.md`](02-layout.md) —donde están las otras dos islas— porque ese documento cubre el andamiaje y la navegación, mientras que esta isla es contenido: es la sucesora directa del retirado `TimelineItem`, documentado aquí.

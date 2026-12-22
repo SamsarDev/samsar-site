@@ -47,6 +47,8 @@ Toda animación o transición debe poder anularse automáticamente si el usuario
 
 ## 4. Casos de Uso Aprobados
 
-- **Hero:** Fade-in escalonado en el H1 y subtítulo al cargar la página (máximo 400 ms).
+- **Hero:** secuencia *nombre → acrónimo* al cargar la portada: el nombre aparece, *Sam* y *Sar* se resaltan y vuelan hasta formar *"Samsar"*, y cae el punto. Cada paso dura ≤ 400 ms; la secuencia completa ronda los 2 s.
+- **Excepciones decorativas del Hero (aprobadas en diciembre de 2026):** el tecleo en bucle de los roles, el cursor parpadeante, el pulso del indicador *"Hoy"* y el conteo de cifras (900 ms) superan los 400 ms porque son ambientales y no responden a una acción del usuario. Siguen la regla de propiedades (`transform`/`opacity` o texto) y se desactivan por completo con `prefers-reduced-motion`.
+- **Metro de trayectoria (`/experiencia`):** las líneas se dibujan con `stroke-dashoffset` (1.4 s, una vez) y el rol actual tiene un pulso; mismas condiciones que las excepciones del Hero.
 - **Tarjetas de Blog y Proyectos:** Elevación sutil de 4px en el eje Y (`transform: translateY(-4px)`) y tenue resplandor en hover con transición de 200 ms.
 - **Toggles y Menús:** Desplazamiento lateral suave de 250 ms en el drawer móvil.

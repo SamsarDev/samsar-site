@@ -20,7 +20,7 @@ El sitio opera con **tres islas reactivas**. El presupuesto de JavaScript que de
 |---|---|---|---|---|
 | **Toggle de Tema** | `ThemeToggle.vue` | Alternar entre tema oscuro y claro, emitir eventos y persistir en `localStorage`. | `client:idle` | No bloquea el renderizado inicial ni el LCP. Se hidrata cuando el hilo principal está libre. |
 | **Menú Móvil** | `MobileMenu.vue` | Controlar apertura/cierre del menú hamburguesa en pantallas < 768px con accesibilidad ARIA. | `client:idle` | Solo relevante si el usuario interactúa en mobile tras la carga de la página. |
-| **Línea Temporal de Experiencia** | `ExperienceTimeline.vue` | Línea temporal filtrable de la trayectoria profesional en `/experiencia`. | `client:visible` | Es la única isla bajo el pliegue. `client:visible` espera a que entre en el viewport (`IntersectionObserver`), así su bundle no compite con el LCP de la página. |
+| **Línea Temporal de Experiencia** | `ExperienceTimeline.vue` | Mapa de metro de la trayectoria en `/experiencia`: filtro por área y filas desplegables con el detalle de cada rol. | `client:visible` | Es la única isla bajo el pliegue. `client:visible` espera a que entre en el viewport (`IntersectionObserver`), así su bundle no compite con el LCP de la página. |
 
 > **Por qué ninguna usa `client:load`:** las tres son prescindibles en el primer pintado —el tema ya lo aplica el script anti-FOUC del §3, el menú solo existe en mobile y la línea temporal está bajo el pliegue—. `client:load` se justifica solo si la isla es imprescindible para el contenido visible inicial, y hoy no lo es ninguna. La regla completa está en [`AGENTS.md`](../../AGENTS.md) §7.1.
 
