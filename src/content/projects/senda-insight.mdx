@@ -1,28 +1,33 @@
 ---
-title: 'Senda|Insight: Analítica Segura con IA'
-description: 'Plataforma de inteligencia de negocios Text-to-SQL con validación AST, gobernanza granular en 3 niveles y panel de auditoría.'
-type: 'open-source'
-stack: ['Python', 'FastAPI', 'Vue 3', 'PostgreSQL', 'Docker', 'sqlglot']
+title: 'Senda: Ecosistema de Datos y Decisiones para PyMEs'
+description: 'Ecosistema modular que convierte los datos de una PyME en respuestas, tableros y acciones comerciales, sin que necesite un área de BI propia.'
+type: 'professional'
+stack: ['Python', 'FastAPI', 'PostgreSQL', 'React', 'sqlglot']
 status: 'wip'
-repo: 'https://github.com/SamsarDev/senda-insight'
-demo: 'https://samsar.fyi/'
 postSlug: 'samsar-ia/de-la-pregunta-al-dato-seguro-ast'
 featured: true
 ---
 
-import Callout from '../../components/ui/Callout.astro';
-
 ## Contexto y Visión
 
-**Senda|Insight** es el componente de inteligencia de negocios y analítica aumentada de la suite **Senda**. Su objetivo principal es transformar consultas formuladas en lenguaje natural en análisis de datos profundos y visualizaciones interactivas, aplicando estrictas directivas de seguridad corporativa y gobernanza de datos para evitar fugas de información o inyecciones de código.
+**Senda** es un ecosistema modular de software para pequeñas y medianas empresas. Convierte los datos del negocio en decisiones, tableros y acciones comerciales, sin que la empresa tenga que montar un área de inteligencia de negocios propia.
 
-<Callout type="tip" title="Laboratorio Didáctico de Nivel Corporativo">
-  Diseñado para enseñar a estudiantes de ingeniería los principios de <strong>defensa en profundidad</strong>: nunca confiar ciegamente en las salidas de un modelo de lenguaje cuando interactúa con bases de datos relacionales.
-</Callout>
+Senda no reemplaza la plataforma de datos del cliente ni hace ETL: se conecta a la capa de datos ya preparada y ofrece, sobre una misma identidad y una misma definición de métricas, distintas formas de usarlos.
+
+## Módulos
+
+- **Senda|Platform:** la base común: empresas cliente, identidad, permisos, fuentes de datos y catálogo de métricas.
+- **Senda|Insight:** preguntas de negocio en lenguaje natural respondidas con SQL seguro.
+- **Senda|Board:** tableros que el propio usuario arma a partir de preguntas y métricas.
+- **Senda|Loyalty** y **Senda|Retain:** fidelización y recuperación de clientes, en fases posteriores.
 
 ## Pilares de Arquitectura
 
-- **Validación Sintáctica por AST:** Mediante `sqlglot`, el backend analiza el árbol de sintaxis abstracta de cada consulta SQL generada por el LLM. Solo se autorizan operaciones estrictamente de lectura (`SELECT`), forzando cláusulas `LIMIT` y bloqueando cualquier intento de mutación o acceso a tablas restringidas.
-- **Gobernanza de Datos en 3 Niveles:** Clasificación granular por columna en *Visible*, *Enmascarada (Masked / PII)* y *Bloqueada (Hidden)*. Las columnas bloqueadas son removidas del esquema enviado al LLM antes de formular el prompt.
-- **Asistente Guiado y Secretos Cifrados:** Wizard paso a paso para configurar la base de datos de análisis y proveedores de IA (Claude, Antigravity u Ollama local), persistiendo credenciales cifradas en reposo con AES-256 (Fernet).
-- **Modo Didáctico y Auditoría:** Panel transparente que expone la consulta SQL original, el reporte de validación AST, la latencia y el consumo de tokens para cada análisis generado.
+- **SQL seguro por diseño:** cada consulta generada por un modelo de lenguaje se analiza como árbol de sintaxis (AST) antes de ejecutarse. Solo se permiten lecturas y se rechaza cualquier intento de modificar datos o salir del alcance autorizado.
+- **Gobernanza por columna:** cada dato se clasifica como visible, enmascarado o bloqueado; lo bloqueado nunca llega al modelo.
+- **Multiempresa desde el inicio:** cada empresa cliente tiene sus datos, usuarios y permisos aislados.
+- **Métricas con una sola definición:** las respuestas en lenguaje natural y los tableros usan el mismo catálogo, así que no se contradicen.
+
+## Origen
+
+El proyecto nació como **Senda|Insight**, un laboratorio para explorar Text-to-SQL seguro, cuyo diseño se documentó en la serie del blog. Hoy Insight es uno de los módulos de un producto para empresas, y el código y su documentación son privados.
